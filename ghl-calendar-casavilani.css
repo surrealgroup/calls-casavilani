@@ -513,48 +513,22 @@ html body [id^="el__email"] #error-container.error::after{content:"Informe um e-
 html body [id^="terms_and_conditions_error"].error::after{content:"Marque a caixa acima para concordar e continuar";font-size:14px;line-height:1.4;display:block}
 
 /* ============================================================================
-   CASA VILANI · COR CONDUTORA DOURADA (literal, vem por ULTIMO e ganha)
-   O clone do Gustavo colore via var de tema (--sg-link) que so existe no tema xl;
-   nesta versao do widget ela nao resolve e cai no azul padrao. Aqui forcamos o
-   dourado #A89A61 com cor LITERAL, sem depender de variavel de tema. Secao provada
-   na versao anterior da Casa Vilani. (azul -> dourado)
+   CASA VILANI · COR CONDUTORA DOURADA · redefine a variavel-mestra do widget
+   num CONTAINER abaixo do <html>. O widget seta a cor azul inline com !important
+   no <html> (so vale para o proprio <html>); qualquer descendente que tambem
+   defina a variavel resolve o valor mais proximo. Assim calendario, dia
+   selecionado, horarios, bordas e texto herdam o dourado de uma vez, sem guerra
+   de especificidade. Provado ao vivo no widget. (azul #155eef -> dourado #A89A61)
    ============================================================================ */
-:root, html, body, .hl-app, #_builder-form, [class*="appointment_widgets"]{
+.appointment_widgets--revamp--booking,
+.appointment_widgets--revamp,
+.appointment_widgets--revamp--steps,
+.widgets-date-block,
+#_builder-form{
   --appointment_widgets-primary-color:#A89A61 !important;
+  --appointment_widgets-light-primary-color:rgba(168,154,97,.12) !important;
   --date-time-picker-primary:#A89A61 !important;
+  --date-time-picker-selected-background:#A89A61 !important;
   --date-time-picker-selected-border:#A89A61 !important;
   --date-time-picker-active-text:#8F8250 !important;
 }
-/* calendario (VueDatePicker) */
-.hl-app .vdpCell.selectable .vdpCellContent{ color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important; }
-.hl-app .vdpCell.selectable:hover .vdpCellContent{ background:rgba(168,154,97,.14) !important; color:#8F8250 !important; -webkit-text-fill-color:#8F8250 !important; }
-.hl-app .vdpCell.selected .vdpCellContent,
-.hl-app .vdpCell.selectable.selected .vdpCellContent{
-  background:#A89A61 !important; background-image:none !important; color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;
-  font-weight:700 !important; box-shadow:0 6px 16px rgba(168,154,97,.30) !important;
-}
-.hl-app .vdpCell.today .vdpCellContent{ box-shadow:0 0 0 1px #A89A61 inset !important; }
-.hl-app .arrowPrevious, .hl-app .arrowNext{ color:#A89A61 !important; }
-.hl-app .arrowPrevious:before, .hl-app .arrowNext:before{ border-color:#A89A61 !important; color:#A89A61 !important; }
-/* horarios */
-.hl-app .widgets-time-slot{ color:#A89A61 !important; border-color:#E6E0D0 !important; }
-.hl-app .widgets-time-slot .btn,
-.hl-app .widgets-time-slot > span,
-.hl-app .widgets-time-slot button{ color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important; }
-.hl-app .widgets-time-slot:hover{ border-color:#A89A61 !important; box-shadow:0 0 0 3px rgba(168,154,97,.18) !important; }
-.hl-app .widgets-time-slot.selected, .hl-app .widgets-time-slot.active, .hl-app .widgets-time-slot.actived,
-.hl-app .widgets-time-slot[aria-selected="true"]{
-  background:#A89A61 !important; background-image:none !important; border-color:#A89A61 !important; box-shadow:0 0 0 3px rgba(168,154,97,.18) !important;
-}
-.hl-app .widgets-time-slot.selected *, .hl-app .widgets-time-slot.active *, .hl-app .widgets-time-slot.actived *,
-.hl-app .widgets-time-slot[aria-selected="true"] *{ color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; font-weight:700 !important; }
-/* botoes primarios (Agendar / Confirmar / Continuar) */
-.hl-app .btn-schedule, .hl-app .hl_button.--primary, .hl-app button[type="submit"],
-.hl-app .widgets-action-buttons .hl_button, .hl-app .widgets-action-buttons button{
-  background:#A89A61 !important; background-image:none !important; color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; border:0 !important;
-  box-shadow:0 10px 26px rgba(168,154,97,.30) !important;
-}
-/* foco / links / seletor de fuso */
-.hl-app input:focus, .hl-app textarea:focus, .hl-app select:focus{ border-color:#A89A61 !important; box-shadow:0 0 0 3px rgba(168,154,97,.18) !important; outline:none !important; }
-.hl-app a{ color:#A89A61 !important; }
-.hl-app .terms-and-conditions input[type="checkbox"]{ accent-color:#A89A61 !important; }
