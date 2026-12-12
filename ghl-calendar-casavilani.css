@@ -1,29 +1,18 @@
 /* ==============================================================================
-   CASA VILANI · agenda GHL (GoHighLevel / LeadConnector) · MESMA projeção aprovada do Gustavo, marca Casa Vilani
-   Mesma estrutura do padrão aprovado; muda só a marca: cartão branco sobre preto,
-   preto chumbo e dourado da Casa Vilani, foto do casal (Gláucia e Victor).
+   CASA VILANI · Agenda da Casa Vilani (calendário do Commercial Group CRM)
+   Mesma estrutura do padrão aprovado; muda só a marca: cartão branco sobre navy,
+   azul e dourado do Casa Vilani, foto do Gustavo.
    Aplicar no calendário com UMA linha no campo de código personalizado:
    <link rel="stylesheet" href="https://calls.casavilani.com.br/ghl-calendar-casavilani.css">
    ============================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 :root{ --gm-loaded:1; }
 
-/* ====== COR CONDUTORA DO WIDGET · azul padrao -> dourado Casa Vilani ======
-   O clone do Gustavo recolore classes especificas, mas o calendario (setas, aneis
-   dos dias, "hoje") cai na variavel-mestra do widget, cujo fallback e azul #155EEF.
-   Troca-la aqui recolore de uma vez o que nao esta explicito, mantendo a marca dourada. */
-:root, html, body, .hl-app, #_builder-form, [class*="appointment_widgets"]{
-  --appointment_widgets-primary-color:#A89A61 !important;
-  --date-time-picker-primary:#A89A61 !important;
-  --date-time-picker-selected-border:#A89A61 !important;
-  --date-time-picker-active-text:#8F8250 !important;
-}
-
 /* ============ TEMA XL (desktop · Neo) ============ */
 .hl-app.appointment_widgets-xl--revamp{
   --sg-bg:#0E0D0B; --sg-panel:#FFFFFF; --sg-panel2:#F7F5EF; --sg-border:#E6E0D0; --sg-border2:#D9D0BA;
   --sg-text:#2A2A2A; --sg-body:#514B3C; --sg-muted:#938B74; --sg-faint:#A79F89;
-  --sg-link:#A89A61; --sg-accent1:#8F8250; --sg-accent2:#A89A61; --sg-on:#FFFFFF;
+  --sg-link:#A89A61; --sg-accent1:#6E6336; --sg-accent2:#A89A61; --sg-on:#FFFFFF;
   --sg-soft:rgba(168,154,97,.14); --sg-focus:rgba(168,154,97,.22);
   font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif !important; color:var(--sg-body) !important;
   background:var(--sg-bg) !important;
@@ -50,13 +39,13 @@
 .appointment_widgets--revamp--booking .text-capitalize{ color:#2A2A2A !important; font-weight:600 !important; font-size:16px !important; }
 .vdpHeadCellContent{ font-family:"Inter",system-ui,sans-serif !important; font-size:11px !important; font-weight:600 !important; letter-spacing:.08em !important; text-transform:uppercase !important; color:var(--sg-muted) !important; }
 .arrowPrevious, .arrowNext{ color:var(--sg-link) !important; }
-.arrowPrevious:not(.disabled):hover, .arrowNext:not(.disabled):hover{ color:#8F8250 !important; }
+.arrowPrevious:not(.disabled):hover, .arrowNext:not(.disabled):hover{ color:#6E6336 !important; }
 .arrowPrevious.disabled, .arrowNext.disabled{ color:#D9D0BA !important; }
 .vdpCell .vdpCellContent{ color:var(--sg-body) !important; border-radius:50% !important; transition:background-color .15s ease, color .15s ease, box-shadow .15s ease !important; }
 .vdpCell.selectable .vdpCellContent{ color:var(--sg-link) !important; }
 .vdpCell.selectable:hover .vdpCellContent{ background:var(--sg-soft) !important; color:#2A2A2A !important; }
 .vdpCell.today .vdpCellContent{ box-shadow:0 0 0 1px var(--sg-border2) inset !important; }
-.vdpCell.disabled .vdpCellContent{ color:#CFC8B6 !important; }
+.vdpCell.disabled .vdpCellContent{ color:#CFC6B2 !important; }
 .vdpCell.selected .vdpCellContent{ background:linear-gradient(135deg,var(--sg-accent1),var(--sg-accent2)) !important; color:var(--sg-on) !important; font-weight:700 !important; box-shadow:0 8px 20px -8px rgba(168,154,97,.5) !important; }
 .widgets-time-slots{ gap:10px !important; padding:0 20px 8px 0 !important; }
 
@@ -104,7 +93,7 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner, .hl-app ::-webki
   .vdpCell .vdpCellContent, .widgets-time-slot, .appointment_widgets--revamp--service-info img{ transition:none !important; }
 }
 .hl-app.appointment_widgets-xl--revamp a{ color:var(--sg-link) !important; }
-.hl-app.appointment_widgets-xl--revamp a:hover{ color:#8F8250 !important; }
+.hl-app.appointment_widgets-xl--revamp a:hover{ color:#6E6336 !important; }
 .vdpPeriodControl, .vdpPeriodControl *, .appointment_widgets--revamp--booking .text-capitalize{ -webkit-user-select:none !important; user-select:none !important; }
 .vdpPeriodControl button, .vdpPeriodControl .text-capitalize, .arrowPrevious, .arrowNext{ background:transparent !important; background-image:none !important; box-shadow:none !important; border:0 !important; }
 
@@ -127,7 +116,7 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner, .hl-app ::-webki
 .hl-app.appointment_widgets-xl--revamp .vdpCell.outOfRange{ opacity:1 !important; }
 .hl-app .calendarVdpComponent .vdpCell.disabled .vdpCellContent,
 .hl-app .calendarVdpComponent .vdpCell.outOfRange .vdpCellContent{
-  color:#CFC8B6 !important; -webkit-text-fill-color:#CFC8B6 !important;
+  color:#CFC6B2 !important; -webkit-text-fill-color:#CFC6B2 !important;
 }
 .hl-app .calendarVdpComponent .vdpCell.selectable .vdpCellContent{ -webkit-text-fill-color:#A89A61 !important; }
 .hl-app .calendarVdpComponent .vdpCell.selected .vdpCellContent{ -webkit-text-fill-color:#FFFFFF !important; }
@@ -192,7 +181,7 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner, .hl-app ::-webki
 .widgets-time-slot .btn.selected-slot, .widgets-time-slot.actived .btn,
 .widgets-time-slot.selected .btn, .widgets-time-slot.active .btn,
 .widgets-time-slot .btn.selected-slot *{
-  color:#8F8250 !important; -webkit-text-fill-color:#8F8250 !important; font-weight:700 !important; border:0 !important;
+  color:#6E6336 !important; -webkit-text-fill-color:#6E6336 !important; font-weight:700 !important; border:0 !important;
 }
 
 /* ============ GENERICO + MOBILE (sm/booking) ============ */
@@ -280,11 +269,11 @@ html:has(.appointment_widgets--revamp--booking) body,
   color:#938B74 !important;
 }
 .vdpCell .vdpCellContent{ color:#514B3C !important; border-radius:50% !important; transition:background .16s,color .16s; }
-.vdpCell.disabled .vdpCellContent,.vdpCell.outOfRange .vdpCellContent{ color:#CFC8B6 !important; background:transparent !important; }
+.vdpCell.disabled .vdpCellContent,.vdpCell.outOfRange .vdpCellContent{ color:#CFC6B2 !important; background:transparent !important; }
 .vdpCell.selectable .vdpCellContent{ background:rgba(168,154,97,.14) !important; color:#A89A61 !important; }
-.vdpCell.selectable:hover .vdpCellContent{ background:rgba(168,154,97,.26) !important; color:#8F8250 !important; }
+.vdpCell.selectable:hover .vdpCellContent{ background:rgba(168,154,97,.26) !important; color:#6E6336 !important; }
 .vdpCell.selectable.selected .vdpCellContent{
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; color:#FFFFFF !important;
   font-weight:700 !important; box-shadow:0 6px 16px rgba(168,154,97,.3) !important;
 }
 
@@ -311,7 +300,7 @@ html:has(.appointment_widgets--revamp--booking) body,
 
 /* botão primário (Selecionar / Agendar) */
 .btn-schedule,.hl_button.--primary,.button-element{
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; color:#FFFFFF !important;
   border:0 !important; border-radius:12px !important; font-weight:700 !important;
   box-shadow:0 10px 26px rgba(168,154,97,.28) !important;
 }
@@ -354,14 +343,14 @@ html:has(.appointment_widgets--revamp--booking) body,
   background:#0E0D0B !important;
   background-image:
     radial-gradient(1100px 600px at 84% -12%, rgba(168,154,97,.24), transparent 58%),
-    radial-gradient(900px 680px at 50% 118%, rgba(120,108,70,.18), transparent 60%),
-    linear-gradient(160deg,#241F16 0%,#0E0D0B 46%,#070605 100%) !important;
+    radial-gradient(900px 680px at 50% 118%, rgba(168,154,97,.18), transparent 60%),
+    linear-gradient(160deg,#3A362C 0%,#0E0D0B 46%,#1A1813 100%) !important;
   background-repeat:no-repeat !important; background-attachment:fixed !important;
 }
 /* o cartão é branco; o que está dentro dele não pinta fundo próprio */
 .appointment_widgets--revamp--inner{
   background:#FFFFFF !important; border:1px solid rgba(255,255,255,.35) !important;
-  box-shadow:0 40px 120px rgba(0,0,0,.55) !important;
+  box-shadow:0 40px 120px rgba(14,13,11,.55) !important;
 }
 .appointment_widgets--revamp--inner .appointment_widgets--revamp--booking,
 .appointment_widgets--revamp--inner .appointment_widgets--revamp--container{
@@ -379,12 +368,12 @@ html:has(.appointment_widgets--revamp--booking) body,
   content:"" !important; display:block !important; width:104px !important; height:104px !important;
   border-radius:50% !important; margin:0 0 18px !important;
   background:#0E0D0B url('https://calls.casavilani.com.br/foto-casal.jpg') 50% 30% / cover no-repeat !important;
-  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(30,24,10,.18) !important;
+  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(14,13,11,.18) !important;
 }
 .hl-app .appointment_widgets--revamp--service-info img,
 .hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img.appointment_widgets--revamp--neo-calendar-logo{
   width:104px !important; height:104px !important; border-radius:50% !important; object-fit:cover !important; object-position:50% 30% !important;
-  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(30,24,10,.18) !important; margin:0 0 18px !important;
+  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(14,13,11,.18) !important; margin:0 0 18px !important;
 }
 /* assinatura da marca acima do título */
 .appointment_widgets--revamp--service-info .widgets--service-name::before{
@@ -414,8 +403,8 @@ html:has(.appointment_widgets--revamp--booking) body,
 .vdpCell.selectable:hover .vdpCellContent{ background:#F7F5EF !important; color:#2A2A2A !important; }
 .hl-app .calendarVdpComponent .vdpCell.selected .vdpCellContent,
 .vdpCell.selectable.selected .vdpCellContent, .vdpCell.selected .vdpCellContent{
-  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
-  box-shadow:0 6px 16px rgba(168,154,97,.34) !important; font-weight:700 !important;
+  background:linear-gradient(145deg,#6E6336,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 6px 16px rgba(110,99,54,.34) !important; font-weight:700 !important;
 }
 /* horários: cartão branco, texto azul-marinho; escolhido em azul claro com "Selecionar" em azul cheio */
 .widgets-time-slot, .widgets-time-slot > *, .widgets-time-slot span, .widgets-time-slot .btn, .widgets-time-slot button{
@@ -431,7 +420,7 @@ html:has(.appointment_widgets--revamp--booking) body,
 }
 .hl-app .widgets-time-slot .btn.selected-slot, .hl-app .widgets-time-slot.actived .btn,
 .hl-app .widgets-time-slot.selected .btn, .hl-app .widgets-time-slot.active .btn{
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; border-radius:0 !important;
 }
 .hl-app .widgets-time-slot .btn.selected-slot, .hl-app .widgets-time-slot .btn.selected-slot *,
 .hl-app .widgets-time-slot.actived .btn, .hl-app .widgets-time-slot.actived .btn *{
@@ -440,16 +429,16 @@ html:has(.appointment_widgets--revamp--booking) body,
 /* botões principais: azul da marca, texto branco */
 .btn-schedule,.hl_button.--primary,.button-element,
 .appointment_widgets-xl--revamp button.primary-btn, .appointment_widgets-xl--revamp button.button-vue, .appointment_widgets-xl--revamp button[type="submit"]{
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
-  box-shadow:0 10px 24px rgba(168,154,97,.28) !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 10px 24px rgba(110,99,54,.28) !important;
 }
 .btn-schedule *,.hl_button.--primary *,.button-element *{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
 /* cartão de duração e data, campos e fuso: brancos com borda clara */
-.appointment_widgets--revamp--booking-info{ background:#FFFFFF !important; border:1px solid #E6E0D0 !important; box-shadow:0 6px 20px rgba(30,24,10,.08) !important; }
+.appointment_widgets--revamp--booking-info{ background:#FFFFFF !important; border:1px solid #E6E0D0 !important; box-shadow:0 6px 20px rgba(14,13,11,.08) !important; }
 .appointment_widgets--revamp--booking-info .booking-info-value,
 .appointment_widgets--revamp--booking-info .booking-info-value *{ color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important; }
 .appointment_widgets--revamp--booking input, .appointment_widgets--revamp--booking textarea,
-.appointment_widgets--revamp--booking select, .appointment_widgets--revamp--booking .hl-text-input{ background:#FDFCF8 !important; }
+.appointment_widgets--revamp--booking select, .appointment_widgets--revamp--booking .hl-text-input{ background:#FBFAF6 !important; }
 /* carregamento ao trocar de mês: véu branco, pontinhos azuis */
 .datepick-info, .slots-loading-overlay, .widgets-slot-block.disable-slots, .widgets-slot-block.slots-loading-overlay{ background:rgba(255,255,255,.86) !important; }
 /* rolagem discreta em azul */
@@ -470,14 +459,14 @@ html, body, .hl-app *{ scrollbar-color:rgba(168,154,97,.45) transparent !importa
 }
 .hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot.actived .btn.selected-slot,
 .hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot .btn.selected-slot{
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; border-radius:0 !important;
   color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; font-weight:700 !important;
 }
 .hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot .btn.selected-slot *{
   color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; background:transparent !important;
 }
 .hl-app .calendarVdpComponent .vdpCell.selectable.selected .vdpCellContent{
-  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  background:linear-gradient(145deg,#6E6336,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
 }
 .arrowPrevious,.arrowNext{ background:#F3EEE2 !important; }
 .arrowPrevious:before,.arrowNext:before{ border-color:#A89A61 !important; color:#A89A61 !important; }
@@ -492,10 +481,10 @@ html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widg
 html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived{ gap:0 !important; padding:0 !important; }
 html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > .btn{
   flex:1 1 50% !important; margin:0 !important; height:auto !important; align-self:stretch !important;
-  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+  background:linear-gradient(135deg,#6E6336,#A89A61) !important; border-radius:0 !important;
 }
 html body .hl-app.hl-app .calendarVdpComponent .vdpCell.selectable.selected .vdpCellContent.vdpCellContent{
-  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  background:linear-gradient(145deg,#6E6336,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
 }
 html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived{ align-items:stretch !important; }
 html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > span{
@@ -512,13 +501,12 @@ html body [id^="terms_and_conditions_error"].error{font-size:0 !important;line-h
 html body [id^="el__email"] #error-container.error::after{content:"Informe um e-mail válido";font-size:14px;line-height:1.4;display:block}
 html body [id^="terms_and_conditions_error"].error::after{content:"Marque a caixa acima para concordar e continuar";font-size:14px;line-height:1.4;display:block}
 
+
 /* ============================================================================
-   CASA VILANI · COR CONDUTORA DOURADA · redefine a variavel-mestra do widget
-   num CONTAINER abaixo do <html>. O widget seta a cor azul inline com !important
-   no <html> (so vale para o proprio <html>); qualquer descendente que tambem
-   defina a variavel resolve o valor mais proximo. Assim calendario, dia
-   selecionado, horarios, bordas e texto herdam o dourado de uma vez, sem guerra
-   de especificidade. Provado ao vivo no widget. (azul #155eef -> dourado #A89A61)
+   CASA VILANI · AJUSTES DE COR CONDUTORA (vem por ultimo, ganham do que esta acima)
+   O widget seta a variavel-mestra AZUL (#155eef) inline !important no <html>, que
+   so vale para o proprio <html>. Redefinindo-a num CONTAINER abaixo, todo o calendario
+   resolve o valor mais proximo (dourado) de uma vez. Provado ao vivo.
    ============================================================================ */
 .appointment_widgets--revamp--booking,
 .appointment_widgets--revamp,
@@ -533,13 +521,41 @@ html body [id^="terms_and_conditions_error"].error::after{content:"Marque a caix
   --date-time-picker-active-text:#8F8250 !important;
 }
 
-/* ----------------------------------------------------------------------------
-   DIA SELECIONADO · ha uma regra LITERAL azul (.calendarVdpComponent .vdpCell.selected
-   .vdpCellContent{ background:#155eef !important }) que NAO usa a variavel, entao o
-   container nao a alcanca. Vencemos com classes repetidas (especificidade > 8 classes)
-   e dourado literal. Provado ao vivo. (azul fixo -> dourado)
-   ---------------------------------------------------------------------------- */
+/* DIA SELECIONADO · ha uma regra LITERAL azul (nao usa a variavel); vencemos com
+   classes repetidas (especificidade > 8 classes) + dourado e TEXTO BRANCO legivel. */
 html body .vdpCell.selectable.selected.selected.selected.selected.selected .vdpCellContent.vdpCellContent.vdpCellContent{
-  background:#A89A61 !important; background-image:none !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+  background:#A89A61 !important; background-image:none !important;
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
   box-shadow:0 6px 16px rgba(168,154,97,.30) !important;
 }
+
+/* CTA do horario escolhido ("09:00 | Selecionar") · PREMIUM LEGIVEL.
+   A variavel dourada acima tambem pintaria o botao nativo de dourado, deixando o texto
+   ilegivel. Reafirmamos com alta especificidade: metade esquerda (hora) em grafite sobre
+   creme; metade direita (CTA) em dourado ESCURO sobre creme, nunca dourado-sobre-dourado. */
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived{
+  background:#F3EEE2 !important; background-image:none !important;
+  border:1px solid #A89A61 !important; border-radius:12px !important; overflow:hidden !important;
+  box-shadow:0 0 0 3px rgba(168,154,97,.18) !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected > span,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active > span,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived > span{
+  background:transparent !important; color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+  font-weight:700 !important; border-right:1px solid rgba(168,154,97,.22) !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected .btn.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active .btn.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived .btn.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected .btn.selected-slot *,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active .btn.selected-slot *,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived .btn.selected-slot *{
+  background:transparent !important; background-image:none !important;
+  color:#6E6336 !important; -webkit-text-fill-color:#6E6336 !important; font-weight:700 !important; border:0 !important;
+}
+
+/* REFORCO DO ZOOM · garante a escala 90% (diagramacao aprovada = a do Gustavo) mesmo
+   que a regra do meio nao prevaleca por algum conflito sutil. Maior especificidade + ultima. */
+html body .hl-app.appointment_widgets-xl--revamp{ zoom:0.9 !important; }
