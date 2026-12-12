@@ -532,3 +532,14 @@ html body [id^="terms_and_conditions_error"].error::after{content:"Marque a caix
   --date-time-picker-selected-border:#A89A61 !important;
   --date-time-picker-active-text:#8F8250 !important;
 }
+
+/* ----------------------------------------------------------------------------
+   DIA SELECIONADO · ha uma regra LITERAL azul (.calendarVdpComponent .vdpCell.selected
+   .vdpCellContent{ background:#155eef !important }) que NAO usa a variavel, entao o
+   container nao a alcanca. Vencemos com classes repetidas (especificidade > 8 classes)
+   e dourado literal. Provado ao vivo. (azul fixo -> dourado)
+   ---------------------------------------------------------------------------- */
+html body .vdpCell.selectable.selected.selected.selected.selected.selected .vdpCellContent.vdpCellContent.vdpCellContent{
+  background:#A89A61 !important; background-image:none !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+  box-shadow:0 6px 16px rgba(168,154,97,.30) !important;
+}
