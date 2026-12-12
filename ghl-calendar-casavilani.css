@@ -1,0 +1,502 @@
+/* ==============================================================================
+   CASA VILANI · agenda GHL (GoHighLevel / LeadConnector) · MESMA projeção aprovada do Gustavo, marca Casa Vilani
+   Mesma estrutura do padrão aprovado; muda só a marca: cartão branco sobre preto,
+   preto chumbo e dourado da Casa Vilani, foto do casal (Gláucia e Victor).
+   Aplicar no calendário com UMA linha no campo de código personalizado:
+   <link rel="stylesheet" href="https://calls.casavilani.com.br/ghl-calendar-casavilani.css">
+   ============================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{ --gm-loaded:1; }
+
+/* ============ TEMA XL (desktop · Neo) ============ */
+.hl-app.appointment_widgets-xl--revamp{
+  --sg-bg:#0E0D0B; --sg-panel:#FFFFFF; --sg-panel2:#F7F5EF; --sg-border:#E6E0D0; --sg-border2:#D9D0BA;
+  --sg-text:#2A2A2A; --sg-body:#514B3C; --sg-muted:#938B74; --sg-faint:#A79F89;
+  --sg-link:#A89A61; --sg-accent1:#8F8250; --sg-accent2:#A89A61; --sg-on:#FFFFFF;
+  --sg-soft:rgba(168,154,97,.14); --sg-focus:rgba(168,154,97,.22);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif !important; color:var(--sg-body) !important;
+  background:var(--sg-bg) !important;
+  /* fundo navy UNIFORME + só o glow azul no topo (fixo ao viewport) · antes havia um
+     linear-gradient(170deg ... #0E0D0B 58% ...) cujo stop claro virava uma banda/caixa
+     visível no fundo abaixo do card. Removido para o fundo ficar contínuo e sem falha. */
+  background-image:radial-gradient(1200px 620px at 50% -10%, rgba(168,154,97,.18), transparent 72%) !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+  color-scheme:light !important;
+  /* escala 90%: a tela já abre na diagramação aprovada (o que o José via só ao
+     diminuir o zoom do navegador para 90%), sem precisar ajustar o zoom na mão.
+     Só no layout desktop (-xl--revamp); o mobile (-sm--revamp) não é afetado. */
+  zoom:0.9 !important;
+}
+.hl-app.appointment_widgets-xl--revamp *{ font-family:inherit !important; }
+.appointment_widgets--revamp--inner{ background:#FFFFFF !important; border:1px solid var(--sg-border) !important; border-radius:20px !important; box-shadow:0 24px 60px -24px rgba(0,0,0,.65) !important; color:var(--sg-body) !important; overflow:hidden !important; max-width:1060px !important; margin-left:auto !important; margin-right:auto !important; }
+.appointment_widgets--revamp--service-info{ background:var(--sg-panel2) !important; border-right:1px solid var(--sg-border) !important; color:var(--sg-body) !important; position:relative !important; }
+.widgets--service-name{ font-family:"Hanken Grotesk",system-ui,sans-serif !important; color:#2A2A2A !important; font-weight:600 !important; letter-spacing:-.01em !important; font-size:22px !important; line-height:1.2 !important; }
+.appointment_widgets--revamp--service-info .booking-info-value, .appointment_widgets--revamp--service-info *{ color:var(--sg-body) !important; }
+.appointment_widgets--revamp--service-info svg, .appointment_widgets--revamp--service-info i{ color:var(--sg-link) !important; fill:var(--sg-link) !important; }
+.appointment_widgets--revamp--steps{ background:transparent !important; color:var(--sg-body) !important; }
+.label-select-date{ font-family:"Hanken Grotesk",system-ui,sans-serif !important; color:#2A2A2A !important; font-weight:600 !important; font-size:20px !important; letter-spacing:-.01em !important; }
+.appointment_widgets--revamp--booking .text-capitalize{ color:#2A2A2A !important; font-weight:600 !important; font-size:16px !important; }
+.vdpHeadCellContent{ font-family:"Inter",system-ui,sans-serif !important; font-size:11px !important; font-weight:600 !important; letter-spacing:.08em !important; text-transform:uppercase !important; color:var(--sg-muted) !important; }
+.arrowPrevious, .arrowNext{ color:var(--sg-link) !important; }
+.arrowPrevious:not(.disabled):hover, .arrowNext:not(.disabled):hover{ color:#8F8250 !important; }
+.arrowPrevious.disabled, .arrowNext.disabled{ color:#D9D0BA !important; }
+.vdpCell .vdpCellContent{ color:var(--sg-body) !important; border-radius:50% !important; transition:background-color .15s ease, color .15s ease, box-shadow .15s ease !important; }
+.vdpCell.selectable .vdpCellContent{ color:var(--sg-link) !important; }
+.vdpCell.selectable:hover .vdpCellContent{ background:var(--sg-soft) !important; color:#2A2A2A !important; }
+.vdpCell.today .vdpCellContent{ box-shadow:0 0 0 1px var(--sg-border2) inset !important; }
+.vdpCell.disabled .vdpCellContent{ color:#CFC8B6 !important; }
+.vdpCell.selected .vdpCellContent{ background:linear-gradient(135deg,var(--sg-accent1),var(--sg-accent2)) !important; color:var(--sg-on) !important; font-weight:700 !important; box-shadow:0 8px 20px -8px rgba(168,154,97,.5) !important; }
+.widgets-time-slots{ gap:10px !important; padding:0 20px 8px 0 !important; }
+
+/* ============ SCROLLBAR PADRONIZADO (cartão claro sobre navy, fino e flutuante) ============ */
+/* polegar azul visível, SÓ quando há overflow (conteúdo que obriga rolar); sem trilho/barra vazia */
+html, body, .hl-app *{ scrollbar-width:thin !important; scrollbar-color:rgba(168,154,97,.55) transparent !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .hl-app ::-webkit-scrollbar{ width:12px !important; height:12px !important; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, .hl-app ::-webkit-scrollbar-track{ background:transparent !important; }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, .hl-app ::-webkit-scrollbar-thumb{ background:rgba(168,154,97,.55) !important; border-radius:999px !important; border:3px solid transparent !important; background-clip:padding-box !important; min-height:40px !important; }
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, .hl-app ::-webkit-scrollbar-thumb:hover{ background:rgba(168,154,97,.75) !important; }
+html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner, .hl-app ::-webkit-scrollbar-corner{ background:transparent !important; }
+.widgets-time-slot{ background:var(--sg-panel) !important; border:1px solid var(--sg-border) !important; color:var(--sg-link) !important; border-radius:11px !important; font-weight:600 !important; overflow:hidden !important; transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease !important; }
+.widgets-time-slot > *, .widgets-time-slot span, .widgets-time-slot .btn, .widgets-time-slot button{ background:transparent !important; background-color:transparent !important; border:0 !important; color:var(--sg-link) !important; }
+.widgets-time-slot:hover{ border-color:var(--sg-accent2) !important; background:#F3EEE2 !important; box-shadow:0 0 0 3px var(--sg-focus) !important; }
+.widgets-time-slot.selected, .widgets-time-slot.active, .widgets-time-slot[aria-selected="true"]{ background:linear-gradient(135deg,var(--sg-accent1),var(--sg-accent2)) !important; border-color:transparent !important; }
+.widgets-time-slot.selected span, .widgets-time-slot.active span, .widgets-time-slot[aria-selected="true"] span{ color:var(--sg-on) !important; }
+.widgets-date-timezone-wrapper{ color:var(--sg-muted) !important; }
+.widgets-date-timezone-wrapper select, .appointment_widgets--revamp--steps select{ background:var(--sg-panel) !important; border:1px solid var(--sg-border) !important; color:var(--sg-body) !important; border-radius:10px !important; font-size:13px !important; }
+.appointment_widgets-xl--revamp input[type="text"], .appointment_widgets-xl--revamp input[type="email"], .appointment_widgets-xl--revamp input[type="tel"], .appointment_widgets-xl--revamp textarea{ background:var(--sg-panel) !important; border:1px solid var(--sg-border) !important; color:var(--sg-text) !important; border-radius:11px !important; font-size:15px !important; }
+.appointment_widgets-xl--revamp input::placeholder, .appointment_widgets-xl--revamp textarea::placeholder{ color:var(--sg-faint) !important; }
+.appointment_widgets-xl--revamp input:focus, .appointment_widgets-xl--revamp textarea:focus{ border-color:var(--sg-accent2) !important; box-shadow:0 0 0 3px var(--sg-focus) !important; outline:none !important; }
+.appointment_widgets-xl--revamp label{ font-family:"Inter",system-ui,sans-serif !important; font-size:11px !important; font-weight:600 !important; letter-spacing:.08em !important; text-transform:uppercase !important; color:var(--sg-muted) !important; }
+.appointment_widgets-xl--revamp .appointment_widgets--revamp--steps > button, .appointment_widgets-xl--revamp button[class*="confirm" i], .appointment_widgets-xl--revamp button[class*="agend" i], .appointment_widgets-xl--revamp button[class*="continue" i], .appointment_widgets-xl--revamp button[class*="book" i], .appointment_widgets-xl--revamp button.primary-btn, .appointment_widgets-xl--revamp button.button-vue, .appointment_widgets-xl--revamp button[type="submit"]{ background:linear-gradient(135deg,var(--sg-accent1),var(--sg-accent2)) !important; color:var(--sg-on) !important; border:0 !important; border-radius:12px !important; font-weight:700 !important; box-shadow:0 10px 26px -10px rgba(168,154,97,.45) !important; }
+::selection{ background:rgba(168,154,97,.25); }
+/* ESTADO DE CARREGAMENTO (trocar de mes): overlay era branco 70% -> navy; pontinhos em azul */
+.datepick-info{ background:#0E0D0B !important; -webkit-backdrop-filter:blur(1px) !important; backdrop-filter:blur(1px) !important; }
+.ellipsis-loader svg *{ fill:#A89A61 !important; }
+.slots-loading-overlay, .widgets-slot-block.disable-slots, .widgets-slot-block.slots-loading-overlay{ background:#0E0D0B !important; }
+
+/* ============ EFEITOS SUTIS · entrada, pulso no selecionado, micro-interacoes ============ */
+@keyframes sgRise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes sgSelPulse{ 0%,100%{ box-shadow:0 0 0 3px rgba(168,154,97,.20); } 50%{ box-shadow:0 0 0 6px rgba(168,154,97,.08); } }
+.appointment_widgets--revamp--inner{ animation:sgRise .55s cubic-bezier(.22,.61,.36,1) both !important; }
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img{ transition:transform .35s ease, box-shadow .35s ease !important; }
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img:hover{ transform:scale(1.04) !important; }
+.vdpCell .vdpCellContent{ transition:background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease !important; }
+.vdpCell.selectable:hover .vdpCellContent{ transform:translateY(-1px) !important; }
+.widgets-time-slot{ transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease !important; }
+.widgets-time-slot:hover{ transform:translateY(-1px) !important; }
+.widgets-time-slot.actived, .widgets-time-slot.selected, .widgets-time-slot.active{ animation:sgSelPulse 2.6s ease-in-out infinite !important; }
+.show-more-description, .arrowPrevious, .arrowNext, .hl-app a{ transition:color .18s ease, background-color .18s ease !important; }
+@media (prefers-reduced-motion: reduce){
+  .appointment_widgets--revamp--inner,
+  .widgets-time-slot.actived, .widgets-time-slot.selected, .widgets-time-slot.active{ animation:none !important; }
+  .vdpCell .vdpCellContent, .widgets-time-slot, .appointment_widgets--revamp--service-info img{ transition:none !important; }
+}
+.hl-app.appointment_widgets-xl--revamp a{ color:var(--sg-link) !important; }
+.hl-app.appointment_widgets-xl--revamp a:hover{ color:#8F8250 !important; }
+.vdpPeriodControl, .vdpPeriodControl *, .appointment_widgets--revamp--booking .text-capitalize{ -webkit-user-select:none !important; user-select:none !important; }
+.vdpPeriodControl button, .vdpPeriodControl .text-capitalize, .arrowPrevious, .arrowNext{ background:transparent !important; background-image:none !important; box-shadow:none !important; border:0 !important; }
+
+/* ============ AJUSTES DO GABARITO (desktop · Neo) ============ */
+/* painel da foto: fundo igual ao cartão, sem borda vertical nem diferença de fundo */
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info{
+  background:transparent !important; border:0 !important; border-right:0 !important;
+}
+
+/* AVATAR: mostra a FOTO REAL do calendario, ampliada e redonda */
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img,
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img.appointment_widgets--revamp--neo-calendar-logo{
+  display:block !important; width:124px !important; height:124px !important;
+  border-radius:50% !important; object-fit:cover !important; margin:0 0 22px !important;
+  border:2px solid rgba(168,154,97,.28) !important; box-shadow:0 10px 26px -10px rgba(0,0,0,.6) !important;
+}
+
+/* TODOS OS DIAS VISÍVEIS (GHL usa -webkit-text-fill-color) */
+.hl-app.appointment_widgets-xl--revamp .vdpCell.disabled,
+.hl-app.appointment_widgets-xl--revamp .vdpCell.outOfRange{ opacity:1 !important; }
+.hl-app .calendarVdpComponent .vdpCell.disabled .vdpCellContent,
+.hl-app .calendarVdpComponent .vdpCell.outOfRange .vdpCellContent{
+  color:#CFC8B6 !important; -webkit-text-fill-color:#CFC8B6 !important;
+}
+.hl-app .calendarVdpComponent .vdpCell.selectable .vdpCellContent{ -webkit-text-fill-color:#A89A61 !important; }
+.hl-app .calendarVdpComponent .vdpCell.selected .vdpCellContent{ -webkit-text-fill-color:#FFFFFF !important; }
+.hl-app .calendarVdpComponent .vdpCell.disabled.today .vdpCellContent{
+  color:#938B74 !important; -webkit-text-fill-color:#938B74 !important; box-shadow:0 0 0 1px #D9D0BA inset !important;
+}
+/* "hoje": remove o ponto (bullet) que desbalanceia; numero centralizado no anel */
+.vdpCell.today .vdpCellContent::after{ content:none !important; display:none !important; }
+.vdpCell.today .vdpCellContent{ display:flex !important; align-items:center !important; justify-content:center !important; }
+
+/* DADOS DO PAINEL (1 h + data) VISÍVEIS + ÍCONES (outline/stroke, não fill) */
+.appointment_widgets--revamp--booking-info .booking-info-value,
+.appointment_widgets--revamp--booking-info .booking-info-value *{
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+}
+.appointment_widgets--revamp--booking-info svg{ color:#A89A61 !important; opacity:1 !important; }
+.appointment_widgets--revamp--booking-info svg path,
+.appointment_widgets--revamp--booking-info svg circle,
+.appointment_widgets--revamp--booking-info svg line,
+.appointment_widgets--revamp--booking-info svg rect,
+.appointment_widgets--revamp--booking-info svg polyline{ stroke:#A89A61 !important; }
+
+/* FUSO HORÁRIO · rótulo + pill cartão claro sobre navy legível */
+.widgets-timezone-picker .timezone-label{
+  color:#938B74 !important; -webkit-text-fill-color:#938B74 !important;
+  font-family:"Inter",system-ui,sans-serif !important; font-size:11px !important;
+  font-weight:600 !important; text-transform:uppercase !important; letter-spacing:.08em !important;
+}
+.widgets-timezone-picker .multiselect__tags{
+  background:#FFFFFF !important; border:1px solid #E6E0D0 !important; border-radius:10px !important; min-height:40px !important;
+}
+.widgets-timezone-picker .multiselect__single,
+.widgets-timezone-picker .multiselect__single *{ color:#514B3C !important; -webkit-text-fill-color:#514B3C !important; }
+.widgets-timezone-picker .multiselect__content-wrapper{ background:#FFFFFF !important; border:1px solid #E6E0D0 !important; }
+.widgets-timezone-picker .multiselect__option{ color:#514B3C !important; -webkit-text-fill-color:#514B3C !important; }
+.widgets-timezone-picker .multiselect__option--highlight,
+.widgets-timezone-picker .multiselect__option--selected{ background:#F3EEE2 !important; color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important; }
+.widgets-timezone-picker .multiselect__select::before{ border-color:#A89A61 transparent transparent !important; }
+
+/* BORDAS PERFEITAS DOS HORÁRIOS (remove a borda interna azul que estragava as quinas) */
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot{
+  border:1px solid #E6E0D0 !important; border-radius:12px !important; overflow:hidden !important; background:#FFFFFF !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot > span,
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot > *,
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot .btn{
+  border:0 !important; border-width:0 !important; border-color:transparent !important;
+  box-shadow:none !important; outline:0 !important; background:transparent !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot:hover{
+  border-color:#A89A61 !important; background:#F3EEE2 !important; box-shadow:0 0 0 3px rgba(168,154,97,.22) !important;
+}
+/* SLOT SELECIONADO (split "horario | Selecionar"): unificado, borda accent, divisor sutil, CTA em azul claro */
+.widgets-time-slot.actived, .widgets-time-slot.selected, .widgets-time-slot.active{
+  background:#F3EEE2 !important; border:1px solid #A89A61 !important; border-radius:12px !important;
+  overflow:hidden !important; box-shadow:0 0 0 3px rgba(168,154,97,.18) !important;
+}
+.widgets-time-slot.actived > span, .widgets-time-slot.selected > span, .widgets-time-slot.active > span{
+  background:transparent !important; color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+  font-weight:700 !important; border-right:1px solid rgba(168,154,97,.22) !important;
+}
+.widgets-time-slot .btn.selected-slot, .widgets-time-slot.actived .btn,
+.widgets-time-slot.selected .btn, .widgets-time-slot.active .btn,
+.widgets-time-slot .btn.selected-slot *{
+  color:#8F8250 !important; -webkit-text-fill-color:#8F8250 !important; font-weight:700 !important; border:0 !important;
+}
+
+/* ============ GENERICO + MOBILE (sm/booking) ============ */
+/* --- fundo navy + glow (só na página do widget) --- */
+html:has(.appointment_widgets--revamp--booking),
+html:has(.appointment_widgets--revamp--booking) body,
+.appointment_widgets-sm--revamp,
+.appointment_widgets--revamp--booking{
+  background:#0E0D0B !important;
+  /* fundo uniforme + glow no topo, sem a banda do linear-gradient (idem desktop) */
+  background-image:radial-gradient(1200px 620px at 50% -10%, rgba(168,154,97,.18), transparent 72%) !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+.appointment_widgets--revamp--booking, .appointment_widgets--revamp--booking *{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.appointment_widgets--revamp--booking{ color:#514B3C !important; }
+/* DESCRICAO do calendario: GHL renderiza em preto -> deixar legivel no navy */
+.widgets--service-description,
+.widgets--service-description *{
+  color:#514B3C !important; -webkit-text-fill-color:#514B3C !important;
+}
+.widgets--service-description{
+  font-size:14px !important; line-height:1.6 !important; margin-top:16px !important;
+}
+.widgets--service-description p{ margin:0 0 9px !important; }
+/* DESCRICAO no MOBILE (dentro do booking-info): legivel no navy inclusive Safari/WebKit */
+.appointment_widgets--revamp--booking-info .booking-info--description,
+.appointment_widgets--revamp--booking-info .calendar-description,
+.appointment_widgets--revamp--booking-info .description,
+.appointment_widgets--revamp--booking-info .description *{
+  color:#514B3C !important; -webkit-text-fill-color:#514B3C !important;
+}
+.show-more-description{ color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important; font-weight:600 !important; }
+/* TIPOGRAFIA · hierarquia clara (titulo hero, abertura em destaque, corpo confortavel) */
+.hl-app.appointment_widgets-xl--revamp .widgets--service-name{ font-size:26px !important; line-height:1.16 !important; margin-bottom:4px !important; }
+.widgets--service-description{ font-size:15px !important; line-height:1.62 !important; }
+.widgets--service-description p:first-child{
+  font-size:16px !important; line-height:1.55 !important;
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+}
+
+/* --- título do evento (Fraunces) --- */
+.appointment_widgets--revamp--booking .widgets--service-name{
+  font-family:"Hanken Grotesk",system-ui,sans-serif !important; color:#2A2A2A !important;
+  font-weight:600 !important; letter-spacing:-.015em !important;
+}
+/* títulos/etapas ("Insira os detalhes", "Escolha o horário") */
+.appointment_widgets--revamp--booking h1,.appointment_widgets--revamp--booking h2,
+.appointment_widgets--revamp--booking h3,.appointment_widgets--revamp--booking h4,
+.appointment_widgets--revamp--booking h5,
+.appointment_widgets--revamp--booking [class*="title" i],
+.appointment_widgets--revamp--booking [class*="heading" i]{ color:#2A2A2A !important; }
+
+/* --- cartão de info (duração / data / fuso) --- */
+.appointment-widgets-service-booking-info{ background:transparent !important; border:0 !important; box-shadow:none !important; }
+.appointment_widgets--revamp--booking-info{
+  background:#FFFFFF !important; border:1px solid #E6E0D0 !important;
+  border-radius:14px !important; box-shadow:none !important;
+  padding:6px 16px !important; margin-top:22px !important;
+}
+/* linhas (duracao / data): ritmo uniforme + divisor sutil, icone alinhado */
+.appointment_widgets--revamp--booking-info .booking-info--duration,
+.appointment_widgets--revamp--booking-info .booking-info--datetime,
+.appointment_widgets--revamp--booking-info > div{
+  display:flex !important; align-items:center !important; gap:14px !important;
+  padding:15px 0 !important; margin:0 !important;
+}
+.appointment_widgets--revamp--booking-info .booking-info--datetime,
+.appointment_widgets--revamp--booking-info > div + div{
+  border-top:1px solid rgba(168,154,97,.12) !important;
+}
+.appointment_widgets--revamp--booking-info svg{
+  flex:0 0 auto !important; width:20px !important; height:20px !important;
+}
+.appointment_widgets--revamp--booking-info *{ color:#514B3C !important; }
+.appointment_widgets--revamp--booking .booking-info-value{ color:#2A2A2A !important; }
+
+/* --- calendário (VueDatePicker) --- */
+.vdpTable,.vdpOuterWrap,.vdpInnerWrap,.vdpPeriodControls{ background:transparent !important; }
+.vdpHeadCellContent{
+  font-family:"Inter",system-ui,sans-serif !important;
+  font-size:10px !important; letter-spacing:.1em !important; text-transform:uppercase !important;
+  color:#938B74 !important;
+}
+.vdpCell .vdpCellContent{ color:#514B3C !important; border-radius:50% !important; transition:background .16s,color .16s; }
+.vdpCell.disabled .vdpCellContent,.vdpCell.outOfRange .vdpCellContent{ color:#CFC8B6 !important; background:transparent !important; }
+.vdpCell.selectable .vdpCellContent{ background:rgba(168,154,97,.14) !important; color:#A89A61 !important; }
+.vdpCell.selectable:hover .vdpCellContent{ background:rgba(168,154,97,.26) !important; color:#8F8250 !important; }
+.vdpCell.selectable.selected .vdpCellContent{
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important;
+  font-weight:700 !important; box-shadow:0 6px 16px rgba(168,154,97,.3) !important;
+}
+
+/* mês / ano · o <select> é um overlay invisível; o texto fica no botão por baixo */
+.vdpPeriodControl button,.vdpPeriodControl button.text-capitalize,.vdpPeriodControls button{
+  font-family:"Hanken Grotesk",system-ui,sans-serif !important; color:#2A2A2A !important;
+  font-weight:600 !important; background:transparent !important;
+}
+.vdpPeriodControl select,select.vdpPeriodControlDisable,.vdpPeriodControls select{
+  background:transparent !important; color:transparent !important; border:0 !important;
+  box-shadow:none !important; -webkit-appearance:none; appearance:none;
+}
+
+/* setas de navegação */
+.arrowPrevious,.arrowNext{ background:rgba(168,154,97,.14) !important; border-radius:50% !important; color:#A89A61 !important; }
+.arrowPrevious.disabled,.arrowNext.disabled{ opacity:.5 !important; background:transparent !important; }
+.arrowPrevious:before,.arrowNext:before{ border-color:#A89A61 !important; color:#A89A61 !important; }
+
+/* --- etapa de horários --- */
+.widgets-slot-block,.widgets-slot-times-section,.widgets-time-slots{ background:transparent !important; }
+.appointment_widgets--revamp--selected-slot-info,.appointment_widgets--revamp--selected-slot-info *{ color:#2A2A2A !important; }
+.widgets-time-slot .btn{ background:#FFFFFF !important; border:1px solid #E6E0D0 !important; color:#A89A61 !important; border-radius:12px !important; }
+.widgets-time-slot .btn:hover{ background:#F3EEE2 !important; border-color:#A89A61 !important; color:#2A2A2A !important; }
+
+/* botão primário (Selecionar / Agendar) */
+.btn-schedule,.hl_button.--primary,.button-element{
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important;
+  border:0 !important; border-radius:12px !important; font-weight:700 !important;
+  box-shadow:0 10px 26px rgba(168,154,97,.28) !important;
+}
+
+/* botão voltar */
+.appointment_widgets--revamp--back-button{ background:rgba(168,154,97,.14) !important; border-radius:50% !important; color:#A89A61 !important; }
+
+/* --- etapa de dados (formulário) --- */
+.appointment_widgets--revamp--booking input,
+.appointment_widgets--revamp--booking textarea,
+.appointment_widgets--revamp--booking select,
+.appointment_widgets--revamp--booking .hl-text-input{
+  background:#FFFFFF !important; border:1px solid #E6E0D0 !important; color:#2A2A2A !important; border-radius:11px !important;
+}
+.appointment_widgets--revamp--booking input::placeholder,
+.appointment_widgets--revamp--booking textarea::placeholder{ color:#A79F89 !important; }
+.appointment_widgets--revamp--booking input:focus,
+.appointment_widgets--revamp--booking textarea:focus,
+.appointment_widgets--revamp--booking select:focus{
+  border-color:#A89A61 !important; box-shadow:0 0 0 3px rgba(168,154,97,.14) !important; outline:none !important;
+}
+.appointment_widgets--revamp--booking label{
+  font-family:"Inter",system-ui,sans-serif !important; font-size:10px !important;
+  text-transform:uppercase !important; letter-spacing:.1em !important; color:#938B74 !important; font-weight:600 !important;
+}
+
+/* --- remover fundos brancos herdados --- */
+.appointment_widgets--revamp--booking .bg-white,
+.appointment_widgets--revamp--booking [class*="bg-white"]{ background:transparent !important; }
+
+
+/* ==============================================================================
+   MARCA CASA VILANI · ajustes finais (vêm por último, ganham do que está acima)
+   ============================================================================== */
+/* fundo navy da marca, contínuo, com o brilho azul no topo */
+html:has(.appointment_widgets--revamp--booking),
+html:has(.appointment_widgets--revamp--booking) body,
+.hl-app.appointment_widgets-xl--revamp,
+.hl-app.appointment_widgets-sm--revamp{
+  background:#0E0D0B !important;
+  background-image:
+    radial-gradient(1100px 600px at 84% -12%, rgba(168,154,97,.24), transparent 58%),
+    radial-gradient(900px 680px at 50% 118%, rgba(120,108,70,.18), transparent 60%),
+    linear-gradient(160deg,#241F16 0%,#0E0D0B 46%,#070605 100%) !important;
+  background-repeat:no-repeat !important; background-attachment:fixed !important;
+}
+/* o cartão é branco; o que está dentro dele não pinta fundo próprio */
+.appointment_widgets--revamp--inner{
+  background:#FFFFFF !important; border:1px solid rgba(255,255,255,.35) !important;
+  box-shadow:0 40px 120px rgba(0,0,0,.55) !important;
+}
+.appointment_widgets--revamp--inner .appointment_widgets--revamp--booking,
+.appointment_widgets--revamp--inner .appointment_widgets--revamp--container{
+  background:transparent !important; background-image:none !important;
+}
+/* painel da foto: branco levemente azulado, com divisória fina */
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info,
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--info-container{
+  background:#F7F5EF !important;
+}
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--info-container{ border-right:1px solid #E6E0D0 !important; }
+
+/* FOTO DO GUSTAVO · redonda, com o anel dourado da marca */
+.appointment_widgets--revamp--service-info:not(:has(img))::before{
+  content:"" !important; display:block !important; width:104px !important; height:104px !important;
+  border-radius:50% !important; margin:0 0 18px !important;
+  background:#0E0D0B url('https://calls.casavilani.com.br/foto-casal.jpg') 50% 30% / cover no-repeat !important;
+  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(30,24,10,.18) !important;
+}
+.hl-app .appointment_widgets--revamp--service-info img,
+.hl-app.appointment_widgets-xl--revamp .appointment_widgets--revamp--service-info img.appointment_widgets--revamp--neo-calendar-logo{
+  width:104px !important; height:104px !important; border-radius:50% !important; object-fit:cover !important; object-position:50% 30% !important;
+  border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(30,24,10,.18) !important; margin:0 0 18px !important;
+}
+/* assinatura da marca acima do título */
+.appointment_widgets--revamp--service-info .widgets--service-name::before{
+  content:"CASA VILANI" !important; display:block !important; margin:0 0 10px !important;
+  font-family:"Inter",system-ui,sans-serif !important; font-size:11px !important; font-weight:700 !important;
+  letter-spacing:.2em !important; color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important;
+  padding-left:29px !important;
+  background:linear-gradient(#A89A61,#A89A61) left center / 20px 2px no-repeat !important;
+}
+/* títulos na fonte da marca, em azul-marinho */
+.widgets--service-name, .hl-app.appointment_widgets-xl--revamp .widgets--service-name,
+.appointment_widgets--revamp--booking .widgets--service-name, .label-select-date{
+  font-family:"Hanken Grotesk",system-ui,sans-serif !important; font-weight:800 !important;
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important; letter-spacing:-.02em !important;
+}
+.vdpPeriodControl button,.vdpPeriodControl button.text-capitalize,.vdpPeriodControls button,
+.appointment_widgets--revamp--booking .text-capitalize{
+  font-family:"Hanken Grotesk",system-ui,sans-serif !important; font-weight:700 !important;
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+}
+/* dias: disponível com anel azul, escolhido em azul cheio com número branco */
+.hl-app .calendarVdpComponent .vdpCell.selectable .vdpCellContent,
+.vdpCell.selectable .vdpCellContent{
+  background:#FFFFFF !important; color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+  box-shadow:inset 0 0 0 1px rgba(168,154,97,.3) !important; font-weight:600 !important;
+}
+.vdpCell.selectable:hover .vdpCellContent{ background:#F7F5EF !important; color:#2A2A2A !important; }
+.hl-app .calendarVdpComponent .vdpCell.selected .vdpCellContent,
+.vdpCell.selectable.selected .vdpCellContent, .vdpCell.selected .vdpCellContent{
+  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 6px 16px rgba(168,154,97,.34) !important; font-weight:700 !important;
+}
+/* horários: cartão branco, texto azul-marinho; escolhido em azul claro com "Selecionar" em azul cheio */
+.widgets-time-slot, .widgets-time-slot > *, .widgets-time-slot span, .widgets-time-slot .btn, .widgets-time-slot button{
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot{ border-color:#D9D0BA !important; }
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot:hover{ border-color:#A89A61 !important; background:#F7F5EF !important; }
+.widgets-time-slot.actived, .widgets-time-slot.selected, .widgets-time-slot.active{
+  background:#F3EEE2 !important; border:1px solid #A89A61 !important; box-shadow:0 0 0 3px rgba(168,154,97,.14) !important;
+}
+.widgets-time-slot.actived > span, .widgets-time-slot.selected > span, .widgets-time-slot.active > span{
+  color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important;
+}
+.hl-app .widgets-time-slot .btn.selected-slot, .hl-app .widgets-time-slot.actived .btn,
+.hl-app .widgets-time-slot.selected .btn, .hl-app .widgets-time-slot.active .btn{
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+}
+.hl-app .widgets-time-slot .btn.selected-slot, .hl-app .widgets-time-slot .btn.selected-slot *,
+.hl-app .widgets-time-slot.actived .btn, .hl-app .widgets-time-slot.actived .btn *{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+/* botões principais: azul da marca, texto branco */
+.btn-schedule,.hl_button.--primary,.button-element,
+.appointment_widgets-xl--revamp button.primary-btn, .appointment_widgets-xl--revamp button.button-vue, .appointment_widgets-xl--revamp button[type="submit"]{
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 10px 24px rgba(168,154,97,.28) !important;
+}
+.btn-schedule *,.hl_button.--primary *,.button-element *{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+/* cartão de duração e data, campos e fuso: brancos com borda clara */
+.appointment_widgets--revamp--booking-info{ background:#FFFFFF !important; border:1px solid #E6E0D0 !important; box-shadow:0 6px 20px rgba(30,24,10,.08) !important; }
+.appointment_widgets--revamp--booking-info .booking-info-value,
+.appointment_widgets--revamp--booking-info .booking-info-value *{ color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important; }
+.appointment_widgets--revamp--booking input, .appointment_widgets--revamp--booking textarea,
+.appointment_widgets--revamp--booking select, .appointment_widgets--revamp--booking .hl-text-input{ background:#FDFCF8 !important; }
+/* carregamento ao trocar de mês: véu branco, pontinhos azuis */
+.datepick-info, .slots-loading-overlay, .widgets-slot-block.disable-slots, .widgets-slot-block.slots-loading-overlay{ background:rgba(255,255,255,.86) !important; }
+/* rolagem discreta em azul */
+html, body, .hl-app *{ scrollbar-color:rgba(168,154,97,.45) transparent !important; }
+
+/* CELULAR: mesmo cartão branco, com respiro e cantos arredondados sobre o navy */
+.hl-app.appointment_widgets-sm--revamp .appointment_widgets--revamp--inner{ border-radius:18px !important; margin:14px !important; }
+.hl-app.appointment_widgets-sm--revamp .appointment_widgets--revamp--booking{ background:transparent !important; background-image:none !important; }
+
+/* horários · acabamento: sem borda interna, e o escolhido dividido em "hora | Selecionar" */
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot > span,
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot.actived > span{
+  border:0 !important; background:transparent !important; background-color:transparent !important; border-radius:0 !important;
+}
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot.actived{ background:#F3EEE2 !important; }
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot.actived > span{
+  color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important; font-weight:700 !important;
+}
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot.actived .btn.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-slot-times-section .widgets-time-slots .widgets-time-slot .btn.selected-slot{
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; font-weight:700 !important;
+}
+.hl-app .widgets-slot-times-section .widgets-time-slots .widgets-time-slot .btn.selected-slot *{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; background:transparent !important;
+}
+.hl-app .calendarVdpComponent .vdpCell.selectable.selected .vdpCellContent{
+  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+.arrowPrevious,.arrowNext{ background:#F3EEE2 !important; }
+.arrowPrevious:before,.arrowNext:before{ border-color:#A89A61 !important; color:#A89A61 !important; }
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot > span{
+  border:0 !important; border-color:transparent !important; background:transparent !important; background-color:transparent !important;
+  border-radius:0 !important; box-shadow:none !important;
+}
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > span{
+  background:#F3EEE2 !important; background-color:#F3EEE2 !important; color:#A89A61 !important; -webkit-text-fill-color:#A89A61 !important;
+  border-right:0 !important; flex:1 1 50% !important;
+}
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived{ gap:0 !important; padding:0 !important; }
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > .btn{
+  flex:1 1 50% !important; margin:0 !important; height:auto !important; align-self:stretch !important;
+  background:linear-gradient(135deg,#8F8250,#A89A61) !important; border-radius:0 !important;
+}
+html body .hl-app.hl-app .calendarVdpComponent .vdpCell.selectable.selected .vdpCellContent.vdpCellContent{
+  background:linear-gradient(145deg,#8F8250,#A89A61) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived{ align-items:stretch !important; }
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > span{
+  flex:0 0 50% !important; width:50% !important; max-width:50% !important;
+}
+html body .hl-app.hl-app .widgets-slot-times-section .widgets-time-slots li.widgets-time-slot.widgets-time-slot.actived > .btn{
+  flex:0 0 50% !important; width:50% !important; max-width:50% !important; min-height:100% !important; height:auto !important;
+  display:flex !important; align-items:center !important; justify-content:center !important; position:static !important; padding:0 !important; line-height:1.2 !important;
+}
+
+/* Mensagens de validação que o calendário entrega em inglês: troca pelo texto em português. */
+html body [id^="el__email"] #error-container.error,
+html body [id^="terms_and_conditions_error"].error{font-size:0 !important;line-height:0 !important}
+html body [id^="el__email"] #error-container.error::after{content:"Informe um e-mail válido";font-size:14px;line-height:1.4;display:block}
+html body [id^="terms_and_conditions_error"].error::after{content:"Marque a caixa acima para concordar e continuar";font-size:14px;line-height:1.4;display:block}
