@@ -8,6 +8,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 :root{ --gm-loaded:1; }
 
+/* ====== COR CONDUTORA DO WIDGET · azul padrao -> dourado Casa Vilani ======
+   O clone do Gustavo recolore classes especificas, mas o calendario (setas, aneis
+   dos dias, "hoje") cai na variavel-mestra do widget, cujo fallback e azul #155EEF.
+   Troca-la aqui recolore de uma vez o que nao esta explicito, mantendo a marca dourada. */
+:root, html, body, .hl-app, #_builder-form, [class*="appointment_widgets"]{
+  --appointment_widgets-primary-color:#A89A61 !important;
+  --date-time-picker-primary:#A89A61 !important;
+  --date-time-picker-selected-border:#A89A61 !important;
+  --date-time-picker-active-text:#8F8250 !important;
+}
+
 /* ============ TEMA XL (desktop · Neo) ============ */
 .hl-app.appointment_widgets-xl--revamp{
   --sg-bg:#0E0D0B; --sg-panel:#FFFFFF; --sg-panel2:#F7F5EF; --sg-border:#E6E0D0; --sg-border2:#D9D0BA;
