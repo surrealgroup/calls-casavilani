@@ -559,3 +559,26 @@ html body .vdpCell.selectable.selected.selected.selected.selected.selected .vdpC
 /* REFORCO DO ZOOM · garante a escala 90% (diagramacao aprovada = a do Gustavo) mesmo
    que a regra do meio nao prevaleca por algum conflito sutil. Maior especificidade + ultima. */
 html body .hl-app.appointment_widgets-xl--revamp{ zoom:0.9 !important; }
+
+/* ============================================================================
+   CTA "Selecionar" · ESCRITA BRANCA sobre dourado ESCURO (pedido do Jose).
+   Vence as regras-base de 6 classes com classes repetidas (.selected.selected etc).
+   Gradiente dourado escuro #6E6336->#8A7C49 garante branco legivel em toda a extensao;
+   a metade da hora fica grafite sobre creme. Provado ao vivo.
+   ============================================================================ */
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected.selected .btn.selected-slot.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active.active .btn.selected-slot.selected-slot,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived.actived .btn.selected-slot.selected-slot{
+  background:#6E6336 !important; background-image:linear-gradient(135deg,#6E6336,#8A7C49) !important;
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; border:0 !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected.selected .btn.selected-slot.selected-slot *,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active.active .btn.selected-slot.selected-slot *,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived.actived .btn.selected-slot.selected-slot *{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; background:transparent !important;
+}
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.selected.selected > span,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.active.active > span,
+.hl-app.appointment_widgets-xl--revamp .widgets-time-slot.actived.actived > span{
+  color:#2A2A2A !important; -webkit-text-fill-color:#2A2A2A !important;
+}
