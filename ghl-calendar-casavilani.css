@@ -3,7 +3,7 @@
    Mesma estrutura do padrão aprovado; muda só a marca: cartão branco sobre navy,
    azul e dourado do Casa Vilani, foto do Gustavo.
    Aplicar no calendário com UMA linha no campo de código personalizado:
-   <link rel="stylesheet" href="https://calls.casavilani.com.br/ghl-calendar-casavilani.css">
+   <link rel="stylesheet" href="https://agenda.casavilani.com.br/ghl-calendar-casavilani.css">
    ============================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 :root{ --gm-loaded:1; }
@@ -367,7 +367,7 @@ html:has(.appointment_widgets--revamp--booking) body,
 .appointment_widgets--revamp--service-info:not(:has(img))::before{
   content:"" !important; display:block !important; width:104px !important; height:104px !important;
   border-radius:50% !important; margin:0 0 18px !important;
-  background:#0E0D0B url('https://calls.casavilani.com.br/foto-casal.jpg') 50% 30% / cover no-repeat !important;
+  background:#0E0D0B url('https://agenda.casavilani.com.br/foto-casal.jpg') 50% 30% / cover no-repeat !important;
   border:2px solid #fff !important; box-shadow:0 0 0 2px #A89A61, 0 10px 26px rgba(14,13,11,.18) !important;
 }
 .hl-app .appointment_widgets--revamp--service-info img,
